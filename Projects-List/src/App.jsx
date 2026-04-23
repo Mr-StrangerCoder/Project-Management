@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import Dashboard from './componts/Dashboard'
-
+import 'bootstrap-icons/font/bootstrap-icons.css';
 import './App.css'
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import ProjectInfo from './componts/ProjectInfo';
 
 function App() {
 
@@ -9,10 +11,22 @@ function App() {
 
   return (
     <>
-      <div className='container'>
-        <h1 className='text-center'>Project-List</h1>
-        <Dashboard />
-      </div>
+    <BrowserRouter>
+    <Routes>
+      
+      <Route path='/' element={<Dashboard/>}></Route>
+      <Route path='/project/:ID' element={<ProjectInfo/>}></Route>
+      
+    </Routes>
+    
+    
+    </BrowserRouter>
+     
+        
+      
+
+
+      
       
     </>
   )
