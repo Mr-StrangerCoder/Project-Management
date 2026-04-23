@@ -5,7 +5,7 @@ import List from './List'
 const Dashboard = () => {
   const [projects, setProjects] = useState([])
 
-  // Search & filter state
+
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
   const [priorityFilter, setPriorityFilter] = useState('')
@@ -19,7 +19,7 @@ const Dashboard = () => {
     fetchData()
   }, [])
 
-  // Filter projects based on search + dropdowns
+  
   const filteredProjects = useMemo(() => {
     const q = search.toLowerCase()
     return projects.filter((p) => {
@@ -39,7 +39,7 @@ const Dashboard = () => {
       <div className='container'>
         <h1 className='text-center'>Project-List</h1>
 
-        {/* Search & Filter Bar */}
+    
         <div className='d-flex gap-2 mb-3 flex-wrap'>
           <input
             type='text'
@@ -71,7 +71,7 @@ const Dashboard = () => {
             ))}
           </select>
 
-          {/* Clear button — only shows when a filter is active */}
+      
           {(search || statusFilter || priorityFilter) && (
             <button
               className='btn btn-outline-secondary'
